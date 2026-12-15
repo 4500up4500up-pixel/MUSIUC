@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="樂世界音樂｜音樂經紀、唱片發行、藝人作品與影音平台">
+  <title>樂世界音樂｜Music for Every World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="樂世界音樂首頁">
+        <span class="brand-mark">樂</span><span>樂世界音樂</span>
+      </a>
+      <nav class="main-nav">
+        <a class="nav-link active" href="#home" data-view="home"><span>⌂</span>首頁</a>
+        <a class="nav-link" href="#search" data-view="search"><span>⌕</span>探索音樂</a>
+        <a class="nav-link" href="#artists" data-view="artists"><span>♬</span>藝人專區</a>
+        <a class="nav-link" href="#albums" data-view="albums"><span>▦</span>專輯發行</a>
+        <a class="nav-link" href="#videos" data-view="videos"><span>▷</span>MV 影音</a>
+      </nav>
+      <div class="sidebar-rule"></div>
+      <div class="side-heading">你的音樂空間</div>
+      <button class="side-action" id="openFavorites">♡　我的收藏</button>
+      <button class="side-action" id="openPlaylist">☷　播放清單</button>
+      <div class="sidebar-bottom">
+        <div class="mini-note">MUSIC · ARTISTS · STORIES</div>
+        <div class="side-tag">讓每一首歌，都有自己的世界。</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="history-buttons"><button aria-label="返回" id="backBtn">‹</button><button aria-label="前進" id="forwardBtn">›</button></div>
+        <div class="top-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="搜尋歌曲、藝人或專輯"></div>
+        <div class="top-actions">
+          <button class="admin-link" id="adminOpen">管理後台</button>
+          <button class="login-btn" id="loginOpen">登入 / 註冊</button>
+          <div class="user-avatar" id="userAvatar" title="會員">樂</div>
+        </div>
+      </header>
+
+      <section class="content" id="view-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="live-dot"></span> INDEPENDENT MUSIC · TAIWAN</div>
+            <h1>讓音樂，<br><em>連結每一個世界。</em></h1>
+            <p>發掘好聲音，收藏每一段故事。<br>從音樂製作、藝人經紀到唱片發行，與你一起聽見更多可能。</p>
+            <div class="hero-actions"><button class="primary-btn" id="heroPlay">▶　開始探索</button><button class="outline-btn" data-jump="artists">認識藝人　↗</button></div>
+          </div>
+          <div class="hero-art">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="hero-disc"><div class="disc-center">樂</div></div>
+            <div class="hero-sticker">WORLD<br><b>MUSIC</b></div>
+            <div class="hero-caption">SOUND OF<br><strong>YOUR WORLD</strong></div>
+          </div>
+        </div>
+
+        <section class="section-block">
+          <div class="section-heading"><div><div class="section-kicker">CURATED FOR YOU</div><h2>今日精選</h2></div><button class="text-link" data-jump="search">探索全部歌曲　→</button></div>
+          <div class="track-list" id="featuredTracks"></div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading"><div><div class="section-kicker">MEET THE VOICES</div><h2>旗下藝人</h2></div><button class="text-link" data-jump="artists">全部藝人　→</button></div>
+          <div class="artist-grid" id="homeArtists"></div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading"><div><div class="section-kicker">LATEST RELEASES</div><h2>最新專輯</h2></div><button class="text-link" data-jump="albums">所有專輯　→</button></div>
+          <div class="album-grid" id="homeAlbums"></div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading"><div><div class="section-kicker">WATCH & LISTEN</div><h2>影音焦點</h2></div><button class="text-link" data-jump="videos">更多影音　→</button></div>
+          <div class="video-grid" id="homeVideos"></div>
+        </section>
+
+        <footer class="footer"><div class="footer-brand">樂世界音樂 <span>WORLD MUSIC</span></div><p>音樂經紀・唱片製作・數位發行・影音創作</p><small>© <span id="year"></span> 樂世界音樂. All rights reserved.</small></footer>
+      </section>
+
+      <section class="content page-view hidden" id="view-search">
+        <div class="page-title"><div class="section-kicker">FIND YOUR SOUND</div><h1>探索音樂</h1><p>搜尋你喜歡的歌曲、藝人與專輯。</p></div>
+        <div class="filter-row"><input id="searchInput" class="large-search" placeholder="輸入關鍵字…"><select id="genreFilter"><option value="">全部曲風</option><option>流行</option><option>搖滾</option><option>抒情</option><option>電子</option><option>民謠</option></select></div>
+        <div class="track-list" id="searchTracks"></div>
+      </section>
+
+      <section class="content page-view hidden" id="view-artists">
+        <div class="page-title"><div class="section-kicker">OUR ARTISTS</div><h1>藝人專區</h1><p>每一種聲音，都值得被世界聽見。</p></div>
+        <div class="artist-grid artist-grid-large" id="allArtists"></div>
+      </section>
+
+      <section class="content page-view hidden" id="view-albums">
+        <div class="page-title"><div class="section-kicker">RECORDS & RELEASES</div><h1>專輯發行</h1><p>收藏每一張作品，聆聽創作背後的故事。</p></div>
+        <div class="album-grid album-grid-large" id="allAlbums"></div>
+      </section>
+
+      <section class="content page-view hidden" id="view-videos">
+        <div class="page-title"><div class="section-kicker">MUSIC VIDEOS</div><h1>MV 影音</h1><p>用影像延伸音樂的想像。</p></div>
+        <div class="video-grid video-grid-large" id="allVideos"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="player-bar">
+    <div class="now-playing">
+      <div class="cover-art small-cover" id="playerCover">♫</div>
+      <div class="now-text"><strong id="playerTitle">選擇一首歌曲</strong><span id="playerArtist">樂世界音樂</span></div>
+      <button class="heart-btn" id="favoriteBtn" title="加入收藏">♡</button>
+    </div>
+    <div class="player-center">
+      <div class="player-controls"><button id="shuffleBtn" title="隨機播放">⤨</button><button id="prevBtn" title="上一首">▮◂</button><button class="play-main" id="playBtn" title="播放">▶</button><button id="nextBtn" title="下一首">▸▮</button><button id="repeatBtn" title="循環播放">↻</button></div>
+      <div class="progress-row"><span id="currentTime">0:00</span><input type="range" id="progress" min="0" max="100" value="0"><span id="duration">0:00</span></div>
+    </div>
+    <div class="player-extra"><span>♫</span><input type="range" id="volume" min="0" max="1" step="0.01" value="0.8" aria-label="音量"></div>
+    <audio id="audio"></audio>
+  </div>
+
+  <div class="modal-backdrop hidden" id="loginModal">
+    <div class="modal">
+      <button class="modal-close" data-close="loginModal">×</button>
+      <div class="modal-logo">樂</div><div class="section-kicker">WELCOME TO WORLD MUSIC</div><h2 id="loginTitle">登入會員</h2>
+      <p class="modal-desc">登入後可在此裝置保存你的收藏與播放偏好。</p>
+      <form id="loginForm"><label>電子郵件<input type="email" id="memberEmail" required placeholder="name@example.com"></label><label>密碼<input type="password" id="memberPassword" required minlength="4" placeholder="至少 4 個字元"></label><button class="primary-btn full-btn" type="submit">登入 / 建立體驗帳號</button></form>
+      <div class="demo-warning">此為 GitHub Pages 靜態示範登入，帳號資料僅存在本機瀏覽器，並非正式安全會員系統。</div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="adminModal">
+    <div class="modal admin-modal">
+      <button class="modal-close" data-close="adminModal">×</button>
+      <div class="section-kicker">CONTENT MANAGEMENT</div><h2>音樂管理後台</h2>
+      <div class="admin-tabs"><button class="admin-tab active" data-tab="tracks">歌曲管理</button><button class="admin-tab" data-tab="artists">藝人管理</button><button class="admin-tab" data-tab="albums">專輯管理</button><button class="admin-tab" data-tab="videos">影音管理</button></div>
+      <div id="adminContent"></div>
+      <div class="admin-foot"><button class="outline-btn" id="exportData">匯出網站資料 JSON</button><label class="import-btn">匯入 JSON<input type="file" id="importData" accept=".json,application/json" hidden></label><button class="text-link" id="resetData">還原示範資料</button></div>
+      <p class="demo-warning">管理資料儲存在目前瀏覽器的 localStorage。若要讓所有訪客看到更新，請匯出資料並更新 data.js 後重新部署。</p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="videoModal"><div class="modal video-modal"><button class="modal-close" data-close="videoModal">×</button><div id="videoFrame"></div></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
