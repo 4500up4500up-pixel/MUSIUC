@@ -130,19 +130,33 @@
     </div>
   </div>
 
+  <div class="modal-backdrop hidden" id="adminLoginModal">
+    <div class="modal">
+      <button class="modal-close" data-close="adminLoginModal">×</button>
+      <div class="modal-logo">樂</div><div class="section-kicker">ADMINISTRATOR ACCESS</div><h2>管理員安全登入</h2>
+      <p class="modal-desc">僅授權管理員可進入管理後台。</p>
+      <form id="adminLoginForm">
+        <label>管理員 Email<input type="email" id="adminEmail" required autocomplete="username" value="4500up4500up@gmail.com"></label>
+        <label>管理員密碼<input type="password" id="adminPassword" required autocomplete="current-password" placeholder="輸入 Supabase 管理員密碼"></label>
+        <button class="primary-btn full-btn" type="submit">安全登入</button>
+      </form>
+      <p class="demo-warning">登入服務尚需完成 Supabase 專案設定。請勿將密碼提供給任何人。</p>
+    </div>
+  </div>
+
   <div class="modal-backdrop hidden" id="adminModal">
     <div class="modal admin-modal">
       <button class="modal-close" data-close="adminModal">×</button>
       <div class="section-kicker">CONTENT MANAGEMENT</div><h2>音樂管理後台</h2>
       <div class="admin-tabs"><button class="admin-tab active" data-tab="tracks">歌曲管理</button><button class="admin-tab" data-tab="artists">藝人管理</button><button class="admin-tab" data-tab="albums">專輯管理</button><button class="admin-tab" data-tab="videos">影音管理</button></div>
       <div id="adminContent"></div>
-      <div class="admin-foot"><button class="outline-btn" id="exportData">匯出網站資料 JSON</button><label class="import-btn">匯入 JSON<input type="file" id="importData" accept=".json,application/json" hidden></label><button class="text-link" id="resetData">還原示範資料</button></div>
+      <div class="admin-foot"><button class="outline-btn" id="exportData">匯出網站資料 JSON</button><label class="import-btn">匯入 JSON<input type="file" id="importData" accept=".json,application/json" hidden></label><button class="text-link" id="resetData">還原示範資料</button><button class="text-link" id="adminLogout">管理員登出</button></div>
       <p class="demo-warning">管理資料儲存在目前瀏覽器的 localStorage。若要讓所有訪客看到更新，請匯出資料並更新 data.js 後重新部署。</p>
     </div>
   </div>
 
   <div class="modal-backdrop hidden" id="videoModal"><div class="modal video-modal"><button class="modal-close" data-close="videoModal">×</button><div id="videoFrame"></div></div></div>
   <div class="toast" id="toast"></div>
-  <script src="data.js"></script><script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="data.js"></script><script src="app.js"></script>
 </body>
 </html>
