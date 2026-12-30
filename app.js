@@ -82,7 +82,41 @@
   $("#loginOpen").onclick=()=>$("#loginModal").classList.remove("hidden");
   $("#loginForm").onsubmit=e=>{e.preventDefault();const email=$("#memberEmail").value.trim();localStorage.setItem("worldMusicMember",JSON.stringify({email}));$("#loginModal").classList.add("hidden");$("#loginOpen").textContent="會員中心";$("#userAvatar").style.display="grid";$("#userAvatar").textContent=email.slice(0,1).toUpperCase();toast("體驗會員登入成功")};
   const member=JSON.parse(localStorage.getItem("worldMusicMember")||"null");if(member){$("#loginOpen").textContent="會員中心";$("#userAvatar").style.display="grid";$("#userAvatar").textContent=member.email.slice(0,1).toUpperCase()}
-  $("#adminOpen").onclick=()=>{$("#adminModal").classList.remove("hidden");renderAdmin()};
+  const adminConfig=window.WORLD_MUSIC_SUPABASE_CONFIG||{};
+  let adminAuth=null, adminSession=null;
+  if(window.supabase?.createClient && adminConfig.url && adminConfig.anonKey){
+    adminAuth=window.supabase.createClient(adminConfig.url,adminConfig.anonKey);
+    adminAuth.auth.getSession().then(({data})=>{adminSession=data.session});
+    adminAuth.auth.onAuthStateChange((_event,session)=>{adminSession=session});
+  }
+  $("#adminOpen").onclick=()=>{
+    if(!adminAuth){toast("管理員登入尚未設定：請先完成 Supabase 專案設定。");return}
+    if(adminSession?.user?.email?.toLowerCase()===(adminConfig.adminEmail||"").toLowerCase()){
+      $("#adminModal").classList.remove("hidden");renderAdmin();
+    }else{$("#adminLoginModal").classList.remove("hidden")}
+  };
+  $("#adminLoginForm").onsubmit=async e=>{
+    e.preventDefault();
+    if(!adminAuth)return toast("Supabase 尚未完成設定。");
+    const email=$("#adminEmail").value.trim().toLowerCase(), password=$("#adminPassword").value;
+    if(email!==(adminConfig.adminEmail||"").toLowerCase())return toast("此帳號不是授權管理員。");
+    const submit=e.target.querySelector('button[type="submit"]');submit.disabled=true;submit.textContent="驗證中…";
+    try{
+      const {data,error}=await adminAuth.auth.signInWithPassword({email,password});
+      if(error)throw error;
+      if(data.user?.email?.toLowerCase()!==(adminConfig.adminEmail||"").toLowerCase()){
+        await adminAuth.auth.signOut();throw new Error("管理員帳號未獲授權");
+      }
+      adminSession=data.session;$("#adminPassword").value="";
+      $("#adminLoginModal").classList.add("hidden");$("#adminModal").classList.remove("hidden");renderAdmin();
+      toast("管理員登入成功");
+    }catch(err){toast("登入失敗："+(err.message||"請檢查帳號密碼"))}
+    finally{submit.disabled=false;submit.textContent="安全登入"}
+  };
+  $("#adminLogout").onclick=async()=>{
+    if(adminAuth)await adminAuth.auth.signOut();
+    adminSession=null;$("#adminModal").classList.add("hidden");toast("管理員已登出");
+  };
   $$(".admin-tab").forEach(b=>b.onclick=()=>{activeAdminTab=b.dataset.tab;$$(".admin-tab").forEach(x=>x.classList.toggle("active",x===b));renderAdmin()});
   function fieldsFor(tab){return {tracks:[["title","歌曲名稱"],["artist","演唱藝人"],["album","所屬專輯"],["genre","曲風"],["audio","MP3 音檔網址"],["duration","歌曲長度"]],artists:[["name","藝人名稱"],["genre","音樂類型"],["bio","藝人介紹"],["photo","照片網址"],["color","封面漸層 CSS（選填）"]],albums:[["title","專輯名稱"],["artist","演唱藝人"],["year","發行年份"],["tracks","曲目資訊"],["cover","封面圖片網址"],["color","封面漸層 CSS（選填）"]],videos:[["title","影片標題"],["artist","藝人"],["youtube","YouTube 網址或影片 ID"],["thumbnail","縮圖網址"],["color","封面漸層 CSS（選填）"]] }[tab]}
   function renderAdmin(){
